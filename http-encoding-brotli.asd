@@ -1,9 +1,10 @@
 (defsystem "http-encoding-brotli"
-  :version "0.1.1"
+  :version "0.1.2"
   :description "br Content-Encoding adapter over compression-protocol"
   :author "egao1980"
   :license "MIT"
-  :depends-on ("http-protocol" "compression-protocol" "cl-stack-brotli")
+  :depends-on ("http-protocol" (:version "compression-protocol" "0.6.0")
+               (:version "cl-stack-brotli" "1.2.1.4"))
 
   :serial t
   :pathname "src"
@@ -12,11 +13,13 @@
   :in-order-to ((test-op (test-op "http-encoding-brotli/tests"))))
 
 (defsystem "http-encoding-brotli/tests"
-  :depends-on ("http-encoding-brotli" "http-protocol/conformance" "rove")
+  :depends-on ("http-encoding-brotli" "http-protocol/conformance" "compression-protocol/testing" "rove")
   :pathname "tests"
   :serial t
   :components ((:file "package")
-               (:file "conformance"))
+               (:file "conformance")
+               (:file "streaming-test"))
   :perform (test-op (o c)
-             (unless (symbol-call :http-encoding-brotli/tests :run-conformance)
+             (unless (and (symbol-call :http-encoding-brotli/tests :run-conformance)
+                          (symbol-call :rove :run c))
                (error "http-protocol/conformance failed for brotli"))))
