@@ -1,10 +1,10 @@
 (defsystem "http-encoding-brotli"
-  :version "0.1.2"
+  :version "0.1.3"
   :description "br Content-Encoding adapter over compression-protocol"
   :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ("http-protocol" (:version "compression-protocol" "0.6.0")
-               (:version "cl-stack-brotli" "1.2.1.4"))
+               (:version "cl-stack-brotli" "1.2.1.6"))
 
   :serial t
   :pathname "src"
